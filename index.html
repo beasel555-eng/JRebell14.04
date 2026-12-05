@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="same-origin" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>Diamondz420 &mdash; 14.04</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #100609; color: #ffe0e5;
+        font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+      #wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 40px; }
+      h1 { font-size: 20px; letter-spacing: .12em; margin: 0 0 4px; }
+      h1 span { color: #ff334f; }
+      p { color: #e39aa6; }
+      .card { border: 1px solid #702033; border-radius: 13px; padding: 16px 18px;
+        margin: 16px 0; background: linear-gradient(145deg,#300d17,#18080d); }
+      .card h2 { font-size: 15px; margin: 0 0 6px; }
+      a.go { display: inline-block; margin-top: 10px; padding: 12px 20px; border-radius: 10px;
+        background: #ff334f; color: #fff; font-weight: 700; text-decoration: none;
+        letter-spacing: .05em; }
+      a.safe { background: #2f8f5b; }
+      .small { font-size: 12px; color: #b56a79; }
+      code { color: #f0b9c2; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <h1>DIAMONDZ420 <span>14.04</span></h1>
+      <p>Two deliberate steps. The first touches no kernel memory.</p>
+
+      <div class="card">
+        <h2>1 &mdash; Safe probe (recommended first)</h2>
+        <p class="small">Builds the WebKit primitive, resolves libkernel stubs,
+          verifies every libc gadget byte-for-byte, and checks that
+          <code>/dev/apm</code> can be opened. It fires no trigger and writes no
+          kernel byte. A wrong userland offset stops with <code>GADGET-BAD</code>.</p>
+        <a class="go safe" href="jb.html?log=1&amp;afterglow=probe&amp;mode=hen">Run safe probe</a>
+      </div>
+
+      <div class="card">
+        <h2>2 &mdash; Live run (kernel + HEN)</h2>
+        <p class="small">Only after the probe passes. This is the real kernel stage.
+          It uses the 14.04 kernel table and the official 14.04 <code>hen.bin</code>.
+          <code>patchset=0</code> leaves GoldHEN's patch blob out; HEN installs its
+          own patches. Still experimental: the 14.04 APM bug is not publicly
+          confirmed reachable.</p>
+        <a class="go" href="jb.html?log=1&amp;afterglow=run&amp;mode=hen&amp;patchset=0">Run live (HEN)</a>
+      </div>
+
+      <p class="small">If the probe fails in WebKit, nothing was spent &mdash; reopen
+        the browser and try again. Do not run the live step with unsaved work on
+        the console.</p>
+    </div>
+  </body>
+</html>
